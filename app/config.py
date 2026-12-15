@@ -28,7 +28,7 @@ def _int(name: str, default: int) -> int:
 class Settings:
     provider: str = "gemini"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
     context_strategy: str = "summarize"
@@ -42,7 +42,7 @@ class Settings:
         settings = cls(
             provider=os.getenv("LLM_PROVIDER", "gemini").strip().lower(),
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
-            gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip(),
+            gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
             openai_api_key=os.getenv("OPENAI_API_KEY", "").strip(),
             openai_model=os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip(),
             context_strategy=os.getenv("CONTEXT_STRATEGY", "summarize").strip().lower(),
