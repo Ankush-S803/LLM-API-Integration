@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Byte — your programming tutor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+        <div>
+          <h1>Byte</h1>
+          <p class="tagline">A patient programming tutor</p>
+        </div>
+      </div>
+      <button id="new-chat" type="button">New chat</button>
+    </header>
+
+    <main id="messages" aria-live="polite">
+      <div class="empty" id="empty">
+        <p>Hi! I'm <strong>Byte</strong>. Ask me about code, bugs, or what to learn next.</p>
+        <p class="hint">Try: "My name is Sam and I'm learning Python." — then later ask "What's my name?"</p>
+      </div>
+    </main>
+
+    <details id="memory" class="memory">
+      <summary>Memory: <span id="memory-status">no messages yet</span></summary>
+      <div id="memory-body"></div>
+    </details>
+
+    <form id="composer">
+      <textarea id="input" rows="1" maxlength="4000" placeholder="Type a message… (Enter to send, Shift+Enter for a new line)" required></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
