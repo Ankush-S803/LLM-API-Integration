@@ -23,7 +23,7 @@ def gemini_raising(exc):
 
 @pytest.mark.parametrize(
     "code, kind",
-    [(429, "rate_limit"), (401, "auth"), (403, "auth"), (400, "bad_request"), (500, "server"), (503, "server")],
+    [(404, "model_not_found"), (429, "rate_limit"), (401, "auth"), (403, "auth"), (400, "bad_request"), (500, "server"), (503, "server")],
 )
 def test_gemini_api_errors_are_classified(code, kind):
     exc = genai_errors.APIError(code, {"error": {"message": "x", "status": "X"}})

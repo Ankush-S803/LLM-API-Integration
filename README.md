@@ -97,6 +97,7 @@ In the web UI, open the **Memory** panel under the chat to watch this happen. It
 | Rate limit (429) | "…too many requests right now. Please wait a moment…" | 429 | yes |
 | Provider 5xx | "The AI service had a temporary problem…" | 502 | yes |
 | Empty / invalid response | "The AI returned an empty response…" | 502 | yes |
+| Model name not found (404) | "The AI model configured on the server doesn't exist…" | 500 | no |
 | Bad / missing API key | "The server's AI API key is missing or invalid…" | 500 | no |
 | Safety-blocked prompt | "The AI declined to answer that message…" | 422 | no |
 | Empty or >4000-char message | "Invalid message: …" | 422 | no |
@@ -138,7 +139,7 @@ Other endpoints:
 | Variable | Default | Meaning |
 |---|---|---|
 | `LLM_PROVIDER` | `gemini` | `gemini` or `openai` |
-| `GEMINI_API_KEY` / `GEMINI_MODEL` | none / `gemini-2.5-flash` | Gemini settings |
+| `GEMINI_API_KEY` / `GEMINI_MODEL` | none / `gemini-3.5-flash-lite` | Gemini settings |
 | `OPENAI_API_KEY` / `OPENAI_MODEL` | none / `gpt-4o-mini` | OpenAI settings |
 | `CONTEXT_STRATEGY` | `summarize` | `summarize` or `truncate` |
 | `MAX_HISTORY_MESSAGES` | `10` | Recent messages sent verbatim |
@@ -186,6 +187,10 @@ The tests use a fake LLM, so they need no API key and no network. They cover:
 5. "Remind me: what's my name, and what am I building?" → Byte should say Sam and the Python to-do app.
 
 To see summarisation kick in quickly, set `MAX_HISTORY_MESSAGES=4`, chat for 5+ turns, then ask about something from the first message. The **Memory** panel shows the summary that carried it.
+
+## Troubleshooting
+
+**"model … is no longer available" / 404 NOT_FOUND:** Google and OpenAI retire model names over time. Set `GEMINI_MODEL` (or `OPENAI_MODEL`) in `.env` to a current model, such as the one the error message suggests, and restart the server.
 
 ## Security notes
 

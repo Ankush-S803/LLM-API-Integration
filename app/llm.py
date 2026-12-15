@@ -33,6 +33,7 @@ class LLMError(Exception):
         "rate_limit": (429, "The AI service is receiving too many requests right now. Please wait a moment and try again.", True),
         "server": (502, "The AI service had a temporary problem. Please try again.", True),
         "auth": (500, "The server's AI API key is missing or invalid. Please contact the administrator.", False),
+        "model_not_found": (500, "The AI model configured on the server doesn't exist or is no longer available. Set GEMINI_MODEL / OPENAI_MODEL in .env to a current model.", False),
         "bad_request": (400, "The AI service rejected this request. Try rephrasing your message.", False),
         "blocked": (422, "The AI declined to answer that message. Try rephrasing it.", False),
         "empty": (502, "The AI returned an empty response. Please try again.", True),
@@ -62,6 +63,8 @@ def _classify_status(code: int | None) -> str:
         return "auth"
     if code == 429:
         return "rate_limit"
+    if code == 404:
+        return "model_not_found"
     if code in (408, 504):
         return "timeout"
     if code is not None and code >= 500:
